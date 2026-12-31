@@ -1,3 +1,6 @@
+import arohaImage from '../assets/aroha.png';
+import tenownImage from '../assets/tenown.png';
+
 export const PROJECTS = [
   {
     id: "aroha",
@@ -9,7 +12,7 @@ export const PROJECTS = [
     category: "Mobile App Design",
     year: "2026",
     role: "UX Research & UI Design",
-    image: "/src/assets/aroha.png",
+    image: arohaImage,
     imageAlt:
       "Aroha mobile banking application showcasing modern banking interfaces, financial insights, and payment features",
     rotation: -0.6,
@@ -81,7 +84,7 @@ export const PROJECTS = [
     category: "Web Platform Design",
     year: "2026",
     role: "UX Research & UI Design",
-    image: "/src/assets/tenown.png",
+    image: tenownImage,
     imageAlt:
       "Tenown accommodation rental platform showcasing property discovery and rental management interfaces",
     rotation: -3.2,

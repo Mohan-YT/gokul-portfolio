@@ -1,4 +1,5 @@
-// Centralized portfolio configuration
+import gokulImage from '../assets/gokul.png';
+
 export const SITE_CONFIG = {
   name: "Gokul",
   fullName: "Gokul Nath",
@@ -13,7 +14,7 @@ export const SITE_CONFIG = {
   resumeFilePath: "/assets/Gokul_Nath_Resume.pdf",
   resumeFileName: "Gokul-Nath-Resume.pdf",
 
-  profileImage: "/src/assets/gokul.png",
+  profileImage: gokulImage,
 
   social: {
     linkedin: "https://www.linkedin.com/in/gokul-nath-20bb73436",
