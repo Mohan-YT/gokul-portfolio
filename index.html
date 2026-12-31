@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gokul — Creative Designer Portfolio</title>
+    <meta
+      name="description"
+      content="An expressive creative designer portfolio featuring oversized interactive typography, stacked editorial project cards, a visual playground, and a modern contact experience."
+    />
+    <meta property="og:title" content="Gokul — Creative Designer Portfolio" />
+    <meta
+      property="og:description"
+      content="Turning ideas into experiences and visuals into stories. Explore selected UX, UI, and visual design projects by Gokul."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gokul-portfolio-theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            saved === 'ocean' ? 'ocean' : 'warm'
+          );
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'warm');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#0A0A0A] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

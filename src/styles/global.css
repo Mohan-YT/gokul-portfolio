@@ -1,0 +1,371 @@
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #111111;
+  --bg-card: #171717;
+
+  /* Exact user-specified ocean gradient (used ONLY for shadows/glows & buttons in Theme 2) */
+  --ocean-gradient: linear-gradient(
+    180deg,
+    #00101B 0%,
+    #054377 30%,
+    #4591D4 55%,
+    #AFD0ED 75%,
+    #FFFFFF 100%
+  );
+  /* Smooth ocean gradient for buttons — gracefully tapers through blues with zero pure white */
+  --ocean-btn-gradient: linear-gradient(
+    180deg,
+    #00101B 0%,
+    #032A4A 28%,
+    #054377 52%,
+    #2567A3 76%,
+    #4591D4 91%,
+    #7EB0DC 100%
+  );
+  /* 95% ocean blue (#4591D4) + 5% soft light blue/white tint for Theme 2 headings & strokes */
+  --ocean-heading: color-mix(in srgb, #4591D4 95%, #FFFFFF 5%);
+
+  /* Theme 1: Classic Warm White on Deep Black */
+  --warm-white: #F5F1E8;
+  --accent-solid: #F5F1E8;
+  --accent-ink: #F5F1E8;
+  --accent-stroke: #F5F1E8;
+  --accent-on-light: #0A0A0A;
+  --text-secondary: #A7A39B;
+  --text-body-soft: #D8D3C9;
+  --text-muted: #77736D;
+  --border-subtle: rgba(245, 241, 232, 0.15);
+  --border-mid: rgba(245, 241, 232, 0.28);
+  --border-strong: rgba(245, 241, 232, 0.48);
+  --glow-soft: rgba(245, 241, 232, 0.15);
+  --glow-strong: rgba(245, 241, 232, 0.44);
+  --glow-mid: rgba(245, 241, 232, 0.22);
+  --glow-faint: rgba(245, 241, 232, 0.07);
+  --surface-banner-bg: #F5F1E8;
+  --surface-banner-fg: #0A0A0A;
+  --selection-bg: #F5F1E8;
+  --selection-fg: #0A0A0A;
+  --scrollbar-thumb: rgba(245, 241, 232, 0.2);
+  --scrollbar-thumb-hover: rgba(245, 241, 232, 0.4);
+  --grain-color: rgba(245, 241, 232, 0.9);
+  --ripple-border: rgba(245, 241, 232, 0.48);
+  --ripple-glow: rgba(245, 241, 232, 0.2);
+  --ripple-inset: rgba(245, 241, 232, 0.16);
+  --ripple-core-hi: rgba(245, 241, 232, 0.55);
+  --ripple-core-mid: rgba(245, 241, 232, 0.22);
+  --ripple-pool: rgba(245, 241, 232, 0.085);
+  --ripple-pool-mid: rgba(245, 241, 232, 0.028);
+
+  --font-display: 'Outfit', 'Quicksand', system-ui, sans-serif;
+  --font-bubble: 'Fredoka', 'Outfit', system-ui, sans-serif;
+  --font-body: 'Quicksand', system-ui, -apple-system, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glow: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Theme 2: Deep Black (#0A0A0A) + 95% Blue / 5% White Headings + Gradient ONLY on Shadows & Buttons */
+:root[data-theme='ocean'] {
+  --warm-white: #4E96D6;
+  --accent-solid: #4E96D6;
+  --accent-ink: #4E96D6;
+  --accent-stroke: #4E96D6;
+  --accent-on-light: #00101B;
+  --text-secondary: #89B1D4;
+  --text-body-soft: #C7DDF0;
+  --text-muted: #587D9B;
+  --border-subtle: rgba(69, 145, 212, 0.22);
+  --border-mid: rgba(69, 145, 212, 0.44);
+  --border-strong: rgba(175, 208, 237, 0.7);
+  --glow-soft: rgba(69, 145, 212, 0.32);
+  --glow-strong: rgba(255, 255, 255, 0.38);
+  --glow-mid: rgba(69, 145, 212, 0.38);
+  --glow-faint: rgba(5, 67, 119, 0.22);
+  --surface-banner-bg: #0D1115;
+  --surface-banner-fg: #4E96D6;
+  --selection-bg: #4591D4;
+  --selection-fg: #FFFFFF;
+  --scrollbar-thumb: rgba(69, 145, 212, 0.45);
+  --scrollbar-thumb-hover: rgba(175, 208, 237, 0.75);
+  --grain-color: rgba(175, 208, 237, 0.9);
+  --ripple-border: rgba(69, 145, 212, 0.5);
+  --ripple-glow: rgba(69, 145, 212, 0.38);
+  --ripple-inset: rgba(5, 67, 119, 0.34);
+  --ripple-core-hi: rgba(255, 255, 255, 0.55);
+  --ripple-core-mid: rgba(69, 145, 212, 0.32);
+  --ripple-pool: rgba(69, 145, 212, 0.16);
+  --ripple-pool-mid: rgba(5, 67, 119, 0.08);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--accent-ink);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  transition: color 420ms var(--ease-editorial);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--accent-ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.font-bubble {
+  font-family: var(--font-bubble);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Headings & Hero solid text: Warm White in Theme 1; 95% Blue (#4591D4) + 5% White (#FFFFFF) in Theme 2 (no gradient on text) */
+.theme-hero-text {
+  color: var(--accent-ink);
+  transition: color 420ms var(--ease-editorial), text-shadow 420ms var(--ease-editorial);
+}
+
+:root[data-theme='ocean'] .theme-hero-text {
+  color: var(--ocean-heading);
+  text-shadow:
+    0 12px 34px rgba(5, 67, 119, 0.55),
+    0 4px 16px rgba(69, 145, 212, 0.28);
+}
+
+.theme-heading-text {
+  color: var(--accent-ink);
+  transition: color 420ms var(--ease-editorial), text-shadow 420ms var(--ease-editorial);
+}
+
+:root[data-theme='ocean'] .theme-heading-text {
+  color: var(--ocean-heading);
+  text-shadow:
+    0 10px 28px rgba(5, 67, 119, 0.45),
+    0 2px 10px rgba(69, 145, 212, 0.2);
+}
+
+/* Buttons: Solid Warm White in Theme 1; Smooth ocean blue gradient (no pure white) in Theme 2 */
+.theme-btn-primary {
+  background: var(--warm-white);
+  color: #0A0A0A;
+  border-color: var(--warm-white);
+  transition:
+    transform 300ms var(--ease-editorial),
+    box-shadow 400ms var(--ease-glow),
+    background 400ms var(--ease-editorial),
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+:root[data-theme='ocean'] .theme-btn-primary {
+  background: var(--ocean-btn-gradient);
+  color: #DCEBF7;
+  border-color: rgba(126, 176, 220, 0.52);
+  text-shadow: 0 1px 4px rgba(0, 16, 27, 0.6);
+  box-shadow:
+    0 10px 26px -8px rgba(69, 145, 212, 0.46),
+    0 3px 10px -2px rgba(5, 67, 119, 0.55),
+    inset 0 -6px 14px -6px rgba(175, 208, 237, 0.24);
+}
+
+:root[data-theme='ocean'] .theme-btn-primary:hover {
+  border-color: rgba(175, 208, 237, 0.72);
+  box-shadow:
+    0 14px 32px -8px rgba(69, 145, 212, 0.58),
+    0 4px 14px -2px rgba(5, 67, 119, 0.62),
+    inset 0 -8px 16px -6px rgba(175, 208, 237, 0.34);
+}
+
+/* Contact Banner Surface: Warm White in Theme 1; Dark Black with Ocean Gradient Shadow Glow in Theme 2 */
+.theme-banner-surface {
+  background: var(--surface-banner-bg);
+  color: var(--surface-banner-fg);
+  transition:
+    background 480ms var(--ease-editorial),
+    color 420ms var(--ease-editorial),
+    box-shadow 480ms var(--ease-glow);
+}
+
+:root[data-theme='ocean'] .theme-banner-surface {
+  background: #0D1115;
+  color: var(--ocean-heading);
+  box-shadow:
+    0 -24px 80px -20px rgba(69, 145, 212, 0.34),
+    inset 0 1px 0 0 rgba(175, 208, 237, 0.35),
+    inset 0 -70px 120px -50px rgba(69, 145, 212, 0.24);
+}
+
+/* Resume main paper column: Warm White in Theme 1; Clean Dark Slate with Ocean Gradient Shadow in Theme 2 */
+.theme-resume-paper {
+  background: #F5F1E8;
+  color: #0A0A0A;
+  transition:
+    background 480ms var(--ease-editorial),
+    color 420ms var(--ease-editorial),
+    box-shadow 480ms var(--ease-glow);
+}
+
+:root[data-theme='ocean'] .theme-resume-paper {
+  background: #0D1218;
+  color: #C7DDF0;
+  box-shadow: inset 0 -90px 140px -70px rgba(69, 145, 212, 0.2);
+}
+
+/* Scroll progress bar */
+.theme-progress-bar {
+  background: #F5F1E8;
+  transition: background 420ms var(--ease-editorial), box-shadow 420ms var(--ease-editorial);
+}
+
+:root[data-theme='ocean'] .theme-progress-bar {
+  background: var(--ocean-heading);
+  box-shadow: 0 2px 14px rgba(69, 145, 212, 0.72), 0 0 8px rgba(175, 208, 237, 0.55);
+}
+
+/* Small solid accent line/dot */
+.theme-accent-fill {
+  background: #F5F1E8;
+  transition: background 380ms var(--ease-editorial);
+}
+
+:root[data-theme='ocean'] .theme-accent-fill {
+  background: var(--ocean-heading);
+}
+
+/* Ultra-full plush paw-pad style typography strictly on Home hero "Hello I'm Gokul" */
+.font-puppy-solid {
+  font-family: 'Bagel Fat One', 'Fredoka', system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.font-puppy-bubble {
+  font-family: 'Bagel Fat One', 'Fredoka', system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.text-stroke-puppy {
+  color: transparent;
+  -webkit-text-stroke: 2.8px var(--accent-stroke);
+  transition: -webkit-text-stroke-color 400ms var(--ease-editorial), filter 400ms var(--ease-editorial);
+}
+
+:root[data-theme='ocean'] .text-stroke-puppy {
+  -webkit-text-stroke: 2.8px var(--ocean-heading);
+  filter: drop-shadow(0 6px 18px rgba(5, 67, 119, 0.52));
+}
+
+@media (max-width: 767px) {
+  .text-stroke-puppy {
+    -webkit-text-stroke: 2px var(--accent-stroke);
+  }
+  :root[data-theme='ocean'] .text-stroke-puppy {
+    -webkit-text-stroke: 2px var(--ocean-heading);
+  }
+}
+
+.project-sticky-card {
+  position: sticky;
+  top: var(--sticky-top-mobile, 84px);
+}
+
+@media (min-width: 768px) {
+  .project-sticky-card {
+    top: var(--sticky-top-tablet, 96px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-sticky-card {
+    top: var(--sticky-top-desktop, 108px);
+  }
+}
+
+.text-stroke-warm {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent-stroke);
+  transition: -webkit-text-stroke-color 400ms var(--ease-editorial), filter 400ms var(--ease-editorial);
+}
+
+.text-stroke-warm-thin {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent-stroke);
+  transition: -webkit-text-stroke-color 400ms var(--ease-editorial);
+}
+
+.text-stroke-warm-thick {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--accent-stroke);
+  transition: -webkit-text-stroke-color 400ms var(--ease-editorial), filter 400ms var(--ease-editorial);
+}
+
+:root[data-theme='ocean'] .text-stroke-warm,
+:root[data-theme='ocean'] .text-stroke-warm-thick {
+  filter: drop-shadow(0 6px 16px rgba(5, 67, 119, 0.45));
+}
+
+@media (max-width: 640px) {
+  .text-stroke-warm,
+  .text-stroke-warm-thick {
+    -webkit-text-stroke: 1.6px var(--accent-stroke);
+  }
+}
+
+/* Signature subtle film grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.025;
+  background-image: radial-gradient(var(--grain-color) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-stroke);
+  outline-offset: 3px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

@@ -1,0 +1,325 @@
+/* Signature bottom-to-top 82% luminous gradient hover glow on Project & Skill Cards */
+.project-card-shell {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 20px 50px -24px rgba(0, 0, 0, 0.85),
+    0 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    transform 520ms var(--ease-editorial),
+    box-shadow 720ms var(--ease-glow),
+    border-color 520ms var(--ease-editorial);
+  will-change: transform, box-shadow;
+}
+
+/* Dedicated luminous overlay growing from bottom to ~82% height */
+.project-card-glow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 105% 118% at 50% 106%, var(--glow-strong) 0%, var(--glow-mid) 44%, var(--glow-faint) 72%, transparent 100%),
+    linear-gradient(to top, rgba(245, 241, 232, 0.30) 0%, rgba(245, 241, 232, 0.14) 55%, rgba(245, 241, 232, 0.03) 84%, transparent 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.9) 62%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.9) 62%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0;
+  transition:
+    height 860ms var(--ease-glow),
+    opacity 720ms var(--ease-glow);
+}
+
+:root[data-theme='ocean'] .project-card-glow {
+  background:
+    radial-gradient(ellipse 110% 120% at 50% 108%, rgba(255, 255, 255, 0.42) 0%, rgba(175, 208, 237, 0.34) 28%, rgba(69, 145, 212, 0.28) 54%, rgba(5, 67, 119, 0.22) 76%, rgba(0, 16, 27, 0.06) 100%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.24) 0%, rgba(175, 208, 237, 0.22) 25%, rgba(69, 145, 212, 0.18) 45%, rgba(5, 67, 119, 0.16) 70%, rgba(0, 16, 27, 0.05) 100%);
+}
+
+/* Extra soft inner edge sheen along bottom rim */
+.project-card-rim {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 241, 232, 0.95) 50%, transparent 100%);
+  opacity: 0;
+  transform: scaleX(0.42);
+  transition:
+    opacity 650ms var(--ease-glow),
+    transform 750ms var(--ease-editorial);
+}
+
+:root[data-theme='ocean'] .project-card-rim {
+  background: linear-gradient(90deg, transparent 0%, #4591D4 22%, #AFD0ED 42%, #FFFFFF 50%, #AFD0ED 58%, #4591D4 78%, transparent 100%);
+}
+
+.project-card-shell:hover .project-card-glow,
+.project-card-shell:focus-visible .project-card-glow {
+  height: 82%;
+  opacity: 1;
+}
+
+.project-card-shell:hover .project-card-rim,
+.project-card-shell:focus-visible .project-card-rim {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.project-card-shell:hover,
+.project-card-shell:focus-visible {
+  border-color: var(--border-strong);
+  box-shadow:
+    inset 0 -72px 110px -40px var(--glow-mid),
+    0 34px 72px -18px rgba(0, 0, 0, 0.92),
+    0 30px 80px -16px var(--glow-mid),
+    0 10px 36px -8px var(--glow-soft);
+}
+
+.project-card-image {
+  transition: transform 720ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.project-card-shell:hover .project-card-image,
+.project-card-shell:focus-visible .project-card-image {
+  transform: scale(1.045);
+}
+
+.project-card-arrow {
+  transition: transform 400ms var(--ease-editorial), opacity 350ms ease;
+}
+
+.project-card-shell:hover .project-card-arrow,
+.project-card-shell:focus-visible .project-card-arrow {
+  transform: translate(5px, -5px);
+}
+
+/* Slow ambient rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0.2;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.15;
+  }
+}
+
+@keyframes subtle-pulse-ring {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.04) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-drift {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 24s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slow-spin 34s linear infinite reverse;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.2s ease-in-out infinite;
+}
+
+.animate-scroll-line {
+  animation: scroll-line 2.2s var(--ease-editorial) infinite;
+}
+
+.animate-subtle-ring {
+  animation: subtle-pulse-ring 7s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee-drift 28s linear infinite;
+}
+
+/* Contact card hover treatment */
+.contact-card-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition:
+    transform 380ms var(--ease-editorial),
+    border-color 380ms var(--ease-editorial),
+    box-shadow 450ms var(--ease-glow);
+}
+
+.contact-card-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 90% 100%, var(--glow-soft) 0%, var(--glow-faint) 45%, transparent 75%);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-glow);
+}
+
+.contact-card-surface:hover,
+.contact-card-surface:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  box-shadow:
+    0 22px 48px -20px rgba(0, 0, 0, 0.85),
+    0 12px 30px -16px var(--glow-soft);
+}
+
+.contact-card-surface:hover::after,
+.contact-card-surface:focus-visible::after {
+  opacity: 1;
+}
+
+/* Home page water-drop-in-water luminous ripple glow */
+@keyframes water-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.08);
+    opacity: 0.72;
+  }
+  28% {
+    opacity: 0.42;
+  }
+  65% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes water-core-glow {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.85;
+  }
+  35% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.85);
+    opacity: 0;
+  }
+}
+
+.water-ripple-ring {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1.5px solid var(--ripple-border);
+  box-shadow:
+    0 0 22px 2px var(--ripple-glow),
+    inset 0 0 18px 0 var(--ripple-inset);
+  background: radial-gradient(
+    circle,
+    transparent 56%,
+    var(--ripple-glow) 78%,
+    rgba(0, 0, 0, 0) 95%,
+    transparent 100%
+  );
+  animation: water-ripple-expand var(--ripple-duration, 6.2s) cubic-bezier(0.16, 0.84, 0.32, 1) infinite;
+  animation-delay: var(--ripple-delay, 0s);
+  will-change: transform, opacity;
+  transition: border-color 420ms ease, box-shadow 420ms ease;
+}
+
+.water-ripple-core {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    var(--ripple-core-hi) 0%,
+    var(--ripple-core-mid) 28%,
+    var(--ripple-pool-mid) 62%,
+    transparent 100%
+  );
+  animation: water-core-glow var(--ripple-duration, 6.2s) cubic-bezier(0.16, 0.84, 0.32, 1) infinite;
+  animation-delay: var(--ripple-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.water-ripple-once {
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-spin,
+  .animate-slow-spin-reverse,
+  .animate-gentle-float,
+  .animate-scroll-line,
+  .animate-subtle-ring,
+  .animate-marquee,
+  .water-ripple-ring,
+  .water-ripple-core {
+    animation: none !important;
+  }
+  .project-card-shell,
+  .project-card-glow,
+  .project-card-rim,
+  .project-card-image,
+  .project-card-arrow,
+  .contact-card-surface {
+    transition-duration: 0.01ms !important;
+  }
+}
