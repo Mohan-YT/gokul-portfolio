@@ -9,7 +9,7 @@ export const PROJECTS = [
     category: "Mobile App Design",
     year: "2026",
     role: "UX Research & UI Design",
-    image: "/src/assets/images/aroha.png",
+    image: "/src/assets/aroha.png",
     imageAlt:
       "Aroha mobile banking application showcasing modern banking interfaces, financial insights, and payment features",
     rotation: -0.6,
@@ -81,7 +81,7 @@ export const PROJECTS = [
     category: "Web Platform Design",
     year: "2026",
     role: "UX Research & UI Design",
-    image: "/src/assets/images/tenown.png",
+    image: "/src/assets/tenown.png",
     imageAlt:
       "Tenown accommodation rental platform showcasing property discovery and rental management interfaces",
     rotation: -3.2,

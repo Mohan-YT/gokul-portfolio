@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   resumeFilePath: "/assets/Gokul_Nath_Resume.pdf",
   resumeFileName: "Gokul-Nath-Resume.pdf",
 
-  profileImage: "/src/assets/images/gokul.png",
+  profileImage: "/src/assets/gokul.png",
 
   social: {
     linkedin: "https://www.linkedin.com/in/gokul-nath-20bb73436",
