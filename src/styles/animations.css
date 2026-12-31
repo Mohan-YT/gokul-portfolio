@@ -323,3 +323,17 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (hover: none), (pointer: coarse) {
+  #skills .project-card-shell:not([aria-pressed="true"]):hover
+    .project-card-glow {
+    height: 0;
+    opacity: 0;
+  }
+
+  #skills .project-card-shell:not([aria-pressed="true"]):hover
+    .project-card-rim {
+    opacity: 0;
+    transform: scaleX(0.42);
+  }
+}

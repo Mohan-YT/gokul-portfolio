@@ -1,6 +1,22 @@
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useSyncExternalStore, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SKILL_CARDS } from "../data/skills";
+
+const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
+
+function subscribePointer(callback) {
+  const query = window.matchMedia(FINE_POINTER_QUERY);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function getFinePointer() {
+  return window.matchMedia(FINE_POINTER_QUERY).matches;
+}
+
+function getServerFinePointer() {
+  return false;
+}
 
 const FILTER_TABS = ["All", "Design Tools", "Visual Craft", "Prototyping"];
 
@@ -11,6 +27,12 @@ const FILTER_TABS = ["All", "Design Tools", "Visual Craft", "Prototyping"];
  * Mobile: Clean 2-cards-per-row grid with compact sizing + Spotlight below.
  */
 export default function SkillsShowcase({ embedded = false }) {
+  const canHover = useSyncExternalStore(
+    subscribePointer,
+    getFinePointer,
+    getServerFinePointer,
+  );
+  const reduceMotion = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState("All");
   const [activeSkillId, setActiveSkillId] = useState(SKILL_CARDS[0].id);
 
@@ -103,48 +125,79 @@ export default function SkillsShowcase({ embedded = false }) {
         {/* Main Bento Showcase: Desktop 2-col preserved on Tablet, 2-cards-per-row on Mobile */}
         <div className="grid grid-cols-1 md:grid-cols-[1.35fr_0.65fr] xl:grid-cols-[1.45fr_0.55fr] gap-4 md:gap-5 lg:gap-8 items-start">
           {/* Interactive Skill Cards Grid: 2 columns on mobile, 2/3 on tablet, 3 on desktop */}
-          <motion.div
-            layout
-            className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5 md:gap-4 lg:gap-5"
-          >
-            <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeFilter}
+              initial={
+                reduceMotion ? false : { opacity: 0, y: 8, scale: 0.985 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                reduceMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, y: -5, scale: 0.985 }
+              }
+              transition={{
+                duration: reduceMotion ? 0 : 0.22,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5 md:gap-4 lg:gap-5"
+            >
               {visibleSkills.map((skill, idx) => {
                 const isActive = activeSkill.id === skill.id;
+
                 const isWide =
                   activeFilter === "All" && skill.id === "graphic-designing";
 
                 return (
                   <motion.button
                     key={skill.id}
-                    layout
                     type="button"
-                    onClick={() => setActiveSkillId(skill.id)}
-                    onMouseEnter={() => setActiveSkillId(skill.id)}
-                    initial={{ opacity: 0, y: 26, scale: 0.96 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.92 }}
-                    viewport={{ once: true, amount: 0.12 }}
+                    initial={
+                      canHover && !reduceMotion
+                        ? { opacity: 0, y: 12, scale: 0.98 }
+                        : false
+                    }
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{
-                      delay: Math.min(idx * 0.04, 0.2),
-                      duration: 0.52,
+                      duration: reduceMotion ? 0 : 0.28,
+                      delay:
+                        canHover && !reduceMotion
+                          ? Math.min(idx * 0.025, 0.12)
+                          : 0,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    whileHover={{
-                      y: -5,
-                      rotate: skill.rotation * 0.6,
-                      transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+                    whileHover={
+                      canHover && !reduceMotion
+                        ? {
+                            y: -5,
+                            rotate: skill.rotation * 0.6,
+                            transition: {
+                              duration: 0.25,
+                              ease: [0.22, 1, 0.36, 1],
+                            },
+                          }
+                        : undefined
+                    }
+                    aria-pressed={isActive}
+                    onClick={() => setActiveSkillId(skill.id)}
+                    onPointerEnter={(e) => {
+                      if (
+                        e.pointerType === "mouse" &&
+                        window.matchMedia("(hover: hover)").matches
+                      ) {
+                        setActiveSkillId(skill.id);
+                      }
                     }}
-                    className={`project-card-shell group text-left rounded-[18px] md:rounded-[22px] lg:rounded-[26px] p-3.5 sm:p-4 md:p-5 lg:p-7 flex flex-col justify-between min-h-[146px] sm:min-h-[172px] md:min-h-[188px] lg:min-h-[235px] focus-visible:outline-offset-2 ${
-                      isWide
-                        ? "col-span-2 lg:col-span-3 min-h-[126px] md:min-h-[150px] lg:min-h-[190px]"
-                        : ""
-                    } ${
-                      isActive
-                        ? "border-[var(--border-strong)] bg-[#191919]"
-                        : ""
-                    }`}
+                    className={`project-card-shell group text-left
+          rounded-[18px] md:rounded-[22px] lg:rounded-[26px]
+          p-3.5 sm:p-4 md:p-5 lg:p-7
+          flex flex-col justify-between
+          min-h-[146px] sm:min-h-[172px]
+          md:min-h-[188px] lg:min-h-[235px]
+          ${isWide ? "col-span-2 lg:col-span-3" : ""}
+          ${isActive ? "border-[var(--border-strong)] bg-[#191919]" : ""}`}
                   >
-                    {/* Rising luminous hover layer */}
                     <span
                       aria-hidden="true"
                       className="project-card-glow"
@@ -152,6 +205,7 @@ export default function SkillsShowcase({ embedded = false }) {
                         isActive ? { height: "60%", opacity: 0.85 } : undefined
                       }
                     />
+
                     <span
                       aria-hidden="true"
                       className="project-card-rim"
@@ -162,70 +216,41 @@ export default function SkillsShowcase({ embedded = false }) {
                       }
                     />
 
-                    {/* Top Row: Number & Monogram */}
                     <div className="relative z-10 flex items-start justify-between gap-2 w-full">
-                      <span className="text-[9.5px] sm:text-[11px] lg:text-xs tracking-[0.14em] sm:tracking-[0.2em] text-[var(--text-secondary)]">
+                      <span className="text-[10px] tracking-[0.14em] text-[var(--text-secondary)]">
                         {skill.number}
                         <span className="hidden sm:inline">
-                          {" "}
-                          · {skill.group}
+                          {" · "}
+                          {skill.group}
                         </span>
                       </span>
+
                       <span
-                        className={`font-bubble font-extrabold text-[1.65rem] sm:text-[2.1rem] md:text-[2.25rem] lg:text-[3.3rem] leading-[0.82] transition-colors duration-300 ${
-                          isActive
-                            ? "text-[var(--accent-ink)]"
-                            : "text-stroke-warm-thin group-hover:text-[var(--accent-ink)]"
-                        }`}
+                        className={`font-bubble font-extrabold
+              text-[1.65rem] sm:text-[2.1rem]
+              lg:text-[3.3rem] leading-[0.82]
+              ${
+                isActive ? "text-[var(--accent-ink)]" : "text-stroke-warm-thin"
+              }`}
                       >
                         {skill.monogram}
                       </span>
                     </div>
 
-                    {/* Bottom Row: Name & Tagline */}
-                    <div
-                      className={`relative z-10 mt-4 sm:mt-6 lg:mt-8 ${
-                        isWide
-                          ? "flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4"
-                          : ""
-                      }`}
-                    >
-                      <div>
-                        <h3 className="font-display text-[1.2rem] sm:text-[1.45rem] md:text-[1.65rem] lg:text-[2.45rem] leading-[0.96] text-[var(--accent-ink)]">
-                          {skill.name}
-                        </h3>
-                        <p className="mt-1 sm:mt-2 text-[11px] sm:text-xs lg:text-sm text-[var(--text-secondary)] leading-snug max-w-[34ch] line-clamp-2">
-                          {skill.tagline}
-                        </p>
-                      </div>
+                    <div className="relative z-10 mt-4 sm:mt-6 lg:mt-8">
+                      <h3 className="font-display text-[1.2rem] sm:text-[1.45rem] md:text-[1.65rem] lg:text-[2.45rem] leading-[0.96] text-[var(--accent-ink)]">
+                        {skill.name}
+                      </h3>
 
-                      {isWide && (
-                        <div className="hidden sm:flex flex-wrap gap-x-3 lg:gap-x-4 gap-y-1 text-[10px] lg:text-xs text-[var(--text-body-soft)]/85 sm:justify-end">
-                          {skill.focus.map((item, i) => (
-                            <span
-                              key={item}
-                              className="inline-flex items-center gap-3 lg:gap-4"
-                            >
-                              <span>{item}</span>
-                              {i < skill.focus.length - 1 && (
-                                <span
-                                  aria-hidden="true"
-                                  className="text-[var(--text-muted)]"
-                                >
-                                  ·
-                                </span>
-                              )}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                      <p className="mt-1 sm:mt-2 text-[11px] sm:text-xs lg:text-sm text-[var(--text-secondary)] leading-snug line-clamp-2">
+                        {skill.tagline}
+                      </p>
                     </div>
                   </motion.button>
                 );
               })}
-            </AnimatePresence>
-          </motion.div>
-
+            </motion.div>
+          </AnimatePresence>
           {/* Sticky Live Spotlight Panel */}
           <div className="md:sticky md:top-24 lg:top-28 rounded-[22px] lg:rounded-[30px] border border-[var(--border-mid)] bg-[#111111] p-5 sm:p-6 lg:p-9 min-h-[240px] md:min-h-[300px] lg:min-h-[340px] flex flex-col justify-between overflow-hidden relative">
             <div
@@ -240,10 +265,13 @@ export default function SkillsShowcase({ embedded = false }) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSkill.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={reduceMotion ? false : { opacity: 0.7, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                exit={reduceMotion ? { opacity: 1 } : { opacity: 0.7, y: -5 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.18,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="relative z-10 flex flex-col h-full justify-between"
               >
                 <div>

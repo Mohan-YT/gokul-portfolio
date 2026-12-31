@@ -512,7 +512,7 @@ const AMBIENT_DROPS = [
     top: "44%",
     size: 780,
     duration: "6.8s",
-    delays: ["0s", "1.9s", "3.8s"],
+    delays: ["0s", "-4.9s", "-3s"],
   },
   {
     id: "left",
@@ -520,7 +520,7 @@ const AMBIENT_DROPS = [
     top: "26%",
     size: 460,
     duration: "7.6s",
-    delays: ["1.2s", "3.6s"],
+    delays: ["-6.4s", "-4s"],
   },
   {
     id: "right",
@@ -528,7 +528,7 @@ const AMBIENT_DROPS = [
     top: "72%",
     size: 540,
     duration: "8.2s",
-    delays: ["2.4s", "5.1s"],
+    delays: ["-5.8s", "-3.1s"],
   },
 ];
 
@@ -536,22 +536,45 @@ function WaterDropBackground() {
   const [clickRipples, setClickRipples] = useState([]);
 
   useEffect(() => {
+    const timers = new Set();
+
     const handlePointerDown = (e) => {
-      // Spawn a subtle glowing ripple right where the visitor clicks/taps
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+
       const id = `${Date.now()}-${Math.random()}`;
+
       setClickRipples((prev) => [
         ...prev.slice(-5),
-        { id, x: e.clientX, y: e.clientY },
+        {
+          id,
+          x: e.clientX,
+          y: e.clientY,
+        },
       ]);
-      setTimeout(() => {
-        setClickRipples((prev) => prev.filter((item) => item.id !== id));
+
+      const timer = window.setTimeout(() => {
+        setClickRipples((prev) =>
+          prev.filter((item) => item.id !== id)
+        );
+
+        timers.delete(timer);
       }, 3200);
+
+      timers.add(timer);
     };
 
     window.addEventListener("pointerdown", handlePointerDown, {
       passive: true,
     });
-    return () => window.removeEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      window.removeEventListener("pointerdown", handlePointerDown);
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
   }, []);
 
   return (
@@ -559,7 +582,7 @@ function WaterDropBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Calm luminous pool base illumination */}
+      {/* Original subtle background illumination */}
       <div
         className="absolute inset-0 opacity-75"
         style={{
@@ -568,9 +591,9 @@ function WaterDropBackground() {
         }}
       />
 
-      {/* Ambient looping water-drop concentric glowing rings */}
+      {/* Continuous original water-drop animation */}
       {AMBIENT_DROPS.map((drop) => (
-        <div key={drop.id}>
+        <React.Fragment key={drop.id}>
           {drop.delays.map((delay, idx) => (
             <React.Fragment key={`${drop.id}-${idx}`}>
               <span
@@ -584,6 +607,7 @@ function WaterDropBackground() {
                   "--ripple-delay": delay,
                 }}
               />
+
               {idx === 0 && (
                 <span
                   className="water-ripple-core"
@@ -599,10 +623,10 @@ function WaterDropBackground() {
               )}
             </React.Fragment>
           ))}
-        </div>
+        </React.Fragment>
       ))}
 
-      {/* Interactive ripple burst on click/tap */}
+      {/* Interactive click/tap water ripple */}
       {clickRipples.map((ripple) => (
         <React.Fragment key={ripple.id}>
           <span
@@ -616,6 +640,7 @@ function WaterDropBackground() {
               "--ripple-delay": "0s",
             }}
           />
+
           <span
             className="water-ripple-ring water-ripple-once"
             style={{
@@ -627,6 +652,7 @@ function WaterDropBackground() {
               "--ripple-delay": "0s",
             }}
           />
+
           <span
             className="water-ripple-ring water-ripple-once"
             style={{
@@ -643,6 +669,7 @@ function WaterDropBackground() {
     </div>
   );
 }
+
 
 export default function Home() {
   return (
