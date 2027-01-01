@@ -48,6 +48,29 @@ export default function SkillsShowcase({ embedded = false }) {
 
   const HeadingTag = embedded ? motion.h2 : motion.h1;
 
+  // Tab-switch animation: old cards shrink out, new cards scale in one by one
+  const gridVariants = {
+    hidden: {},
+    show: {
+      transition: { staggerChildren: reduceMotion ? 0 : 0.055 },
+    },
+    exit: {
+      opacity: 0,
+      ...(reduceMotion ? {} : { scale: 0.94, y: -8 }),
+      transition: { duration: 0.2, ease: [0.4, 0, 1, 1] },
+    },
+  };
+
+  const cardVariants = {
+    hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82, y: 24 },
+    show: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    },
+  };
+
   return (
     <section
       id="skills"
@@ -128,125 +151,110 @@ export default function SkillsShowcase({ embedded = false }) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeFilter}
-              initial={
-                reduceMotion ? false : { opacity: 0, y: 8, scale: 0.985 }
-              }
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={
-                reduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 0, y: -5, scale: 0.985 }
-              }
-              transition={{
-                duration: reduceMotion ? 0 : 0.22,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              variants={gridVariants}
+              initial="hidden"
+              animate="show"
+              exit="exit"
               className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5 md:gap-4 lg:gap-5"
             >
-              {visibleSkills.map((skill, idx) => {
+              {visibleSkills.map((skill) => {
                 const isActive = activeSkill.id === skill.id;
 
                 const isWide =
                   activeFilter === "All" && skill.id === "graphic-designing";
 
                 return (
-                  <motion.button
+                  <motion.div
                     key={skill.id}
-                    type="button"
-                    initial={
-                      canHover && !reduceMotion
-                        ? { opacity: 0, y: 12, scale: 0.98 }
-                        : false
-                    }
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{
-                      duration: reduceMotion ? 0 : 0.28,
-                      delay:
+                    variants={cardVariants}
+                    className={isWide ? "col-span-2 lg:col-span-3" : ""}
+                  >
+                    <motion.button
+                      type="button"
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      whileHover={
                         canHover && !reduceMotion
-                          ? Math.min(idx * 0.025, 0.12)
-                          : 0,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    whileHover={
-                      canHover && !reduceMotion
-                        ? {
-                            y: -5,
-                            rotate: skill.rotation * 0.6,
-                            transition: {
-                              duration: 0.25,
-                              ease: [0.22, 1, 0.36, 1],
-                            },
-                          }
-                        : undefined
-                    }
-                    aria-pressed={isActive}
-                    onClick={() => setActiveSkillId(skill.id)}
-                    onPointerEnter={(e) => {
-                      if (
-                        e.pointerType === "mouse" &&
-                        window.matchMedia("(hover: hover)").matches
-                      ) {
-                        setActiveSkillId(skill.id);
+                          ? {
+                              y: -5,
+                              rotate: skill.rotation * 0.6,
+                              transition: {
+                                duration: 0.25,
+                                ease: [0.22, 1, 0.36, 1],
+                              },
+                            }
+                          : undefined
                       }
-                    }}
-                    className={`project-card-shell group text-left
+                      aria-pressed={isActive}
+                      onClick={() => setActiveSkillId(skill.id)}
+                      onPointerEnter={(e) => {
+                        if (
+                          e.pointerType === "mouse" &&
+                          window.matchMedia("(hover: hover)").matches
+                        ) {
+                          setActiveSkillId(skill.id);
+                        }
+                      }}
+                      className={`project-card-shell group text-left
           rounded-[18px] md:rounded-[22px] lg:rounded-[26px]
           p-3.5 sm:p-4 md:p-5 lg:p-7
           flex flex-col justify-between
           min-h-[146px] sm:min-h-[172px]
           md:min-h-[188px] lg:min-h-[235px]
-          ${isWide ? "col-span-2 lg:col-span-3" : ""}
+          h-full w-full
           ${isActive ? "border-[var(--border-strong)] bg-[#191919]" : ""}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="project-card-glow"
-                      style={
-                        isActive ? { height: "60%", opacity: 0.85 } : undefined
-                      }
-                    />
-
-                    <span
-                      aria-hidden="true"
-                      className="project-card-rim"
-                      style={
-                        isActive
-                          ? { opacity: 0.95, transform: "scaleX(1)" }
-                          : undefined
-                      }
-                    />
-
-                    <div className="relative z-10 flex items-start justify-between gap-2 w-full">
-                      <span className="text-[10px] tracking-[0.14em] text-[var(--text-secondary)]">
-                        {skill.number}
-                        <span className="hidden sm:inline">
-                          {" · "}
-                          {skill.group}
-                        </span>
-                      </span>
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="project-card-glow"
+                        style={
+                          isActive
+                            ? { height: "60%", opacity: 0.85 }
+                            : undefined
+                        }
+                      />
 
                       <span
-                        className={`font-bubble font-extrabold
+                        aria-hidden="true"
+                        className="project-card-rim"
+                        style={
+                          isActive
+                            ? { opacity: 0.95, transform: "scaleX(1)" }
+                            : undefined
+                        }
+                      />
+
+                      <div className="relative z-10 flex items-start justify-between gap-2 w-full">
+                        <span className="text-[10px] tracking-[0.14em] text-[var(--text-secondary)]">
+                          {skill.number}
+                          <span className="hidden sm:inline">
+                            {" · "}
+                            {skill.group}
+                          </span>
+                        </span>
+
+                        <span
+                          className={`font-bubble font-extrabold
               text-[1.65rem] sm:text-[2.1rem]
               lg:text-[3.3rem] leading-[0.82]
               ${
                 isActive ? "text-[var(--accent-ink)]" : "text-stroke-warm-thin"
               }`}
-                      >
-                        {skill.monogram}
-                      </span>
-                    </div>
+                        >
+                          {skill.monogram}
+                        </span>
+                      </div>
 
-                    <div className="relative z-10 mt-4 sm:mt-6 lg:mt-8">
-                      <h3 className="font-display text-[1.2rem] sm:text-[1.45rem] md:text-[1.65rem] lg:text-[2.45rem] leading-[0.96] text-[var(--accent-ink)]">
-                        {skill.name}
-                      </h3>
+                      <div className="relative z-10 mt-4 sm:mt-6 lg:mt-8">
+                        <h3 className="font-display text-[1.2rem] sm:text-[1.45rem] md:text-[1.65rem] lg:text-[2.45rem] leading-[0.96] text-[var(--accent-ink)]">
+                          {skill.name}
+                        </h3>
 
-                      <p className="mt-1 sm:mt-2 text-[11px] sm:text-xs lg:text-sm text-[var(--text-secondary)] leading-snug line-clamp-2">
-                        {skill.tagline}
-                      </p>
-                    </div>
-                  </motion.button>
+                        <p className="mt-1 sm:mt-2 text-[11px] sm:text-xs lg:text-sm text-[var(--text-secondary)] leading-snug line-clamp-2">
+                          {skill.tagline}
+                        </p>
+                      </div>
+                    </motion.button>
+                  </motion.div>
                 );
               })}
             </motion.div>
